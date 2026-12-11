@@ -1391,11 +1391,267 @@ body {
 [data-lw="equalizer-panel"],
 [data-lw="canvas-panel"] {
   background: var(--ng-plate-solid) !important;
+  background-image: radial-gradient(circle at 1px 1px, var(--ng-dot-soft) 1px, transparent 1.15px) !important;
+  background-size: 14px 14px !important;
   border: 1px solid var(--ng-hair-2) !important;
   border-radius: var(--ng-r-module) !important;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   color: var(--ng-ink) !important;
+  box-shadow: var(--lw-shadow-panel) !important;
+}
+
+/* ---- Custom Nothing OS Queue Manifest ([data-lw="queue-panel"]) ---- */
+[data-lw="queue-panel"] > div:has(> h2) {
+  padding: 14px 16px 12px !important;
+  border-bottom: 1px dotted var(--ng-hair-2) !important;
+  background: transparent !important;
+}
+
+[data-lw="queue-panel"] h2 {
+  font-family: var(--ng-dot) !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: var(--ng-ink) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+[data-lw="queue-panel"] h2::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lw-accent);
+  flex-shrink: 0;
+}
+
+[data-lw="queue-panel"] h2 ~ div button,
+[data-lw="queue-panel"] h2 ~ button,
+[data-lw="queue-panel"] > div > button:not([data-queue-grip]):not(.queue-remove) {
+  border-radius: var(--ng-r-pill) !important;
+  border: 1px solid var(--ng-hair-2) !important;
+  background: var(--ng-pill-bg) !important;
+  color: var(--ng-ink-2) !important;
+  font-family: var(--ng-mono) !important;
+  font-size: 9.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  padding: 4px 10px !important;
+  transition: border-color 140ms var(--ng-ease), color 140ms var(--ng-ease), background-color 140ms var(--ng-ease) !important;
+}
+
+[data-lw="queue-panel"] h2 ~ div button:hover,
+[data-lw="queue-panel"] h2 ~ button:hover,
+[data-lw="queue-panel"] > div > button:not([data-queue-grip]):not(.queue-remove):hover {
+  border-color: var(--ng-hair-3) !important;
+  color: var(--ng-ink) !important;
+  background: var(--ng-hover-bg) !important;
+}
+
+/* Now Playing Card inside Queue */
+[data-lw="queue-panel"] div:has(> [role="button"][tabindex="0"]) > div:first-child {
+  font-family: var(--ng-mono) !important;
+  font-size: 9.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase !important;
+  color: var(--ng-ink-2) !important;
+}
+
+[data-lw="queue-panel"] [role="button"][tabindex="0"] {
+  background: var(--ng-card-bg) !important;
+  border: 1px solid var(--lw-accent) !important;
+  border-radius: 12px !important;
+  padding: 8px 10px !important;
+  box-shadow: none !important;
+  transition: background-color 140ms var(--ng-ease), border-color 140ms var(--ng-ease) !important;
+}
+
+[data-lw="queue-panel"] [role="button"][tabindex="0"]:hover {
+  background: var(--ng-card-hover) !important;
+}
+
+[data-lw="queue-panel"] [role="button"][tabindex="0"] [data-lw="artwork"] {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: var(--ng-r-art) !important;
+  border: 1px solid var(--ng-hair-2) !important;
+  overflow: hidden !important;
+}
+
+[data-lw="queue-panel"] [role="button"][tabindex="0"] div > div:first-child {
+  font-family: var(--ng-sans) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: var(--ng-ink) !important;
+}
+
+[data-lw="queue-panel"] [role="button"][tabindex="0"] div > div + div {
+  font-family: var(--ng-mono) !important;
+  font-size: 10px !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: var(--ng-ink-2) !important;
+}
+
+[data-lw="queue-panel"] [role="button"][tabindex="0"] [role="img"] > span {
+  background: var(--lw-accent) !important;
+  border-radius: 2px !important;
+}
+
+/* Dotted separator & Filter Input */
+[data-lw="queue-panel"] .h-px {
+  height: 0 !important;
+  background: transparent !important;
+  border-top: 1px dotted var(--ng-hair-2) !important;
+}
+
+[data-lw="queue-panel"] > div > span {
+  font-family: var(--ng-mono) !important;
+  font-size: 10px !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  color: var(--ng-ink-2) !important;
+}
+
+[data-lw="queue-panel"] input {
+  border-radius: var(--ng-r-pill) !important;
+  border: 1px solid var(--ng-hair-2) !important;
+  background: var(--ng-input-bg) !important;
+  color: var(--ng-ink) !important;
+  height: 34px !important;
+  font-family: var(--ng-mono) !important;
+  font-size: 11px !important;
+  letter-spacing: 0.05em !important;
+  padding: 0 14px !important;
+  box-shadow: none !important;
+}
+
+[data-lw="queue-panel"] input::placeholder {
+  color: var(--ng-ink-2) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.12em !important;
+  font-size: 10px !important;
+}
+
+[data-lw="queue-panel"] input:focus {
+  border-color: var(--lw-accent) !important;
+  box-shadow: 0 0 0 3px var(--lw-accent-subtle) !important;
+  outline: none !important;
+}
+
+/* Numbered Technical Queue Manifest List */
+[data-lw="queue-panel"] [role="list"][aria-label="Up next"] {
+  counter-reset: ngq !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  padding: 4px 10px 12px !important;
+}
+
+[data-lw="queue-panel"] [data-queue-row] {
+  counter-increment: ngq !important;
+  position: relative !important;
+  border-radius: 10px !important;
+  border-bottom: 1px dotted var(--ng-hair) !important;
+  padding: 6px 8px 6px 34px !important;
+  color: var(--ng-ink) !important;
+  transition: background-color 120ms var(--ng-ease), border-color 120ms var(--ng-ease) !important;
+}
+
+[data-lw="queue-panel"] [data-queue-row]::before {
+  content: counter(ngq, decimal-leading-zero);
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--ng-mono);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+  color: var(--ng-ink-3);
+  pointer-events: none;
+}
+
+[data-lw="queue-panel"] [data-queue-row]:hover {
+  background: var(--ng-hover-bg) !important;
+}
+
+[data-lw="queue-panel"] [data-queue-row]:hover::before {
+  color: var(--lw-accent);
+}
+
+[data-lw="queue-panel"] [data-queue-row] [data-lw="artwork"] {
+  border-radius: var(--ng-r-art) !important;
+  border: 1px solid var(--ng-hair) !important;
+  overflow: hidden !important;
+}
+
+[data-lw="queue-panel"] [data-queue-row] > button > span > span:first-child {
+  font-family: var(--ng-sans) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: var(--ng-ink) !important;
+}
+
+[data-lw="queue-panel"] [data-queue-row] > button > span > span + span {
+  font-family: var(--ng-mono) !important;
+  font-size: 10px !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: var(--ng-ink-2) !important;
+}
+
+[data-lw="queue-panel"] .queue-duration {
+  font-family: var(--ng-mono) !important;
+  font-size: 10px !important;
+  font-variant-numeric: tabular-nums !important;
+  color: var(--ng-ink-2) !important;
+}
+
+[data-lw="queue-panel"] .queue-grip {
+  color: var(--ng-ink-3) !important;
+  border-radius: 6px !important;
+  opacity: 0.35;
+  transition: opacity 120ms var(--ng-ease), color 120ms var(--ng-ease), background-color 120ms var(--ng-ease) !important;
+}
+
+[data-lw="queue-panel"] [data-queue-row]:hover .queue-grip {
+  opacity: 1;
+  color: var(--ng-ink) !important;
+}
+
+[data-lw="queue-panel"] .queue-grip:hover {
+  color: var(--lw-accent) !important;
+  background: var(--ng-hover-bg) !important;
+}
+
+[data-lw="queue-panel"] .queue-remove {
+  border-radius: 999px !important;
+  color: var(--ng-ink-2) !important;
+  transition: opacity 120ms var(--ng-ease), color 120ms var(--ng-ease), background-color 120ms var(--ng-ease) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-lw="queue-panel"] .queue-remove {
+    opacity: 0;
+  }
+  [data-lw="queue-panel"] [data-queue-row]:hover .queue-remove,
+  [data-lw="queue-panel"] [data-queue-row]:focus-within .queue-remove,
+  [data-lw="queue-panel"] .queue-remove:focus-visible {
+    opacity: 1;
+  }
+}
+
+[data-lw="queue-panel"] .queue-remove:hover {
+  background: var(--lw-accent) !important;
+  color: var(--lw-on-accent) !important;
 }
 
 [data-lw="context-menu"],
