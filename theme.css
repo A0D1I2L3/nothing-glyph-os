@@ -207,6 +207,11 @@
   --ng-scroll-thumb: rgba(17, 17, 17, 0.22);
   --ng-scroll-hover: rgba(17, 17, 17, 0.38);
 
+  --lw-success: var(--ng-ink);
+  --lw-warn: var(--ng-ink);
+  --lw-warning: var(--ng-ink);
+  --lw-danger: var(--ng-signal);
+
   --lw-scrollbar-thumb: #c4c4c0;
   --lw-shadow-lift: 0 2px 10px rgba(17, 17, 17, 0.06);
   --lw-shadow-artwork: 0 0 0 1px rgba(17, 17, 17, 0.12);
