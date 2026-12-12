@@ -2,7 +2,7 @@
   "id": "nothing-glyph-os",
   "name": "Nothing OS // Glyph",
   "type": "theme",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "apiVersion": 1,
   "minAppVersion": "3.0.0",
   "author": {
@@ -23,7 +23,7 @@
   ],
   "previews": [
     "previews/home.jpg",
-    "previews/glyph-os.jpg",
+    "previews/now-playing.jpg",
     "previews/stats.jpg"
   ],
   "swatch": [
@@ -61,7 +61,7 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-12",
   "entry": "theme.css",
   "script": "theme.js"
 }

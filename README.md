@@ -8,9 +8,9 @@ A Nothing OS theme for LastWave Desktop (`apiVersion: 1`, `minAppVersion: 3.0.0`
 
 ![Nothing OS // Glyph home screen](previews/home.jpg)
 
-### Glyph OS deck
+### Now Playing
 
-![Glyph OS deck oscilloscope and queue manifest](previews/glyph-os.jpg)
+![Now Playing with synced lyrics over the cover artwork](previews/now-playing.jpg)
 
 ### Statistics
 
