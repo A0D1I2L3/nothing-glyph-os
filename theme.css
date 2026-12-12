@@ -1264,6 +1264,21 @@ body {
 [data-lw="stats-page"] [data-lw="stats-cal-cell"][data-level="3"] { background: var(--ng-cal-3) !important; }
 [data-lw="stats-page"] [data-lw="stats-cal-cell"][data-level="4"] { background: var(--lw-accent) !important; }
 
+/* "Past year" is a 365-day grid that reads as noise here, so remove that card. */
+[data-lw="stats-page"] [data-lw="stats-card"][data-card="past-year"] {
+  display: none !important;
+}
+
+/* Nothing OS uses hard rectangles, not soft cards. Square every card, tile and
+   the covers or avatars inside them. The Listening clock keeps its round cells. */
+[data-lw="stats-page"] [data-lw="stats-card"]:not([data-card="listening-clock"]),
+[data-lw="stats-page"] [data-lw="stats-card"]:not([data-card="listening-clock"]) *,
+[data-lw="stats-page"] [data-lw="stats-tile"],
+[data-lw="stats-page"] [data-lw="stats-tile"] *,
+[data-lw="stats-page"] button:not(.heat-cell):not([data-lw="stats-heat-cell"]) {
+  border-radius: 0 !important;
+}
+
 /* The Listening clock cells are buttons. The generic pill style above must not
    touch them: the app sets an inline `--heat` value (0–1) per cell, and the
    fill darkens to red with that value. */
