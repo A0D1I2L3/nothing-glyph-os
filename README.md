@@ -16,6 +16,10 @@ A Nothing OS theme for LastWave Desktop (`apiVersion: 1`, `minAppVersion: 3.0.0`
 
 ![Statistics page with dot-matrix readouts and segmented activity bars](previews/stats.png)
 
+### Glyph OS Deck
+
+![Glyph OS deck with a live spectrum, clock, active stream and queue](previews/deck.png)
+
 ## What it changes
 
 - Typography: embeds the circular `Doto` (`ROND=100`) dot-matrix font as an offline `@font-face` for page headings, statistics readouts, and the deck clock. Body copy uses geometric sans, and technical labels use monospace.
@@ -23,6 +27,7 @@ A Nothing OS theme for LastWave Desktop (`apiVersion: 1`, `minAppVersion: 3.0.0`
 - Music cards: enforces 1:1 square artwork with a 6px corner radius across shelves, search results, and library grids. Titles wrap up to two lines with ellipsis, and artist or source labels sit on one line below.
 - Player bar: replaces the bottom bar via `LastWave.ui.registerPlayerBar` with a floating console holding a circular SVG track-progress ring around the artwork, a 48-segment LED scrubber, a 14x6 dot-matrix FFT canvas driven by `LastWave.player.onSpectrum`, segmented volume controls, and panel switches.
 - Glyph OS deck: adds `/app/glyph-os` via `registerCustomApp` and `registerSidebarItem` with three spectrum modes (Glyph Ring, Dot Matrix, and Oscilloscope), a 30/60 FPS toggle, a live clock, active track controls, and a clickable queue list.
+- Mini player window: mounts a compact Glyph Mini card in the separate mini player window and hides the native card. It holds the artwork, title, artist, a segmented LED seek bar, transport buttons, a like button and window controls. The window controls click the app's own hidden glyph buttons, so minimise, expand and close keep working.
 - Built-in views: keeps Now Playing native so synced karaoke lyrics keep working, and restyles Statistics with dot-matrix KPI numbers, segmented LED bars, and circular calendar heatmap dots.
 
 ## Appearance and variants

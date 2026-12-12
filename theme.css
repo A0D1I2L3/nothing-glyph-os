@@ -420,43 +420,51 @@ body {
   height: 0 !important;
 }
 
+/* Rail rows keep one size in every state. No border is drawn, because the 1px
+   border used to shrink the inner box and push the icons off centre. */
 [data-lw="sidebar-item"],
 [data-lw="sidebar"] .rail-item {
   position: relative;
-  border-radius: 12px !important;
+  height: 40px !important;
+  border: 0 !important;
+  border-radius: 10px !important;
   color: var(--ng-ink-2) !important;
-  border: 1px solid transparent !important;
   transition:
     background-color 140ms var(--ng-ease),
-    border-color 140ms var(--ng-ease),
     color 140ms var(--ng-ease);
 }
 
 [data-lw="sidebar-item"]:hover,
 [data-lw="sidebar"] .rail-item:hover {
   background: var(--ng-hover-bg) !important;
-  border-color: var(--ng-hair) !important;
   color: var(--ng-ink) !important;
 }
 
 [data-lw="sidebar-item"][data-active="true"],
 [data-lw="sidebar"] .rail-item[data-active="true"] {
   background: var(--ng-active-bg) !important;
-  border-color: var(--ng-hair-2) !important;
   color: var(--ng-ink) !important;
 }
 
+/* The active marker sits on the rail edge, outside the row, so it never takes
+   room from the icon or shifts the row. */
 [data-lw="sidebar-item"][data-active="true"]::before,
 [data-lw="sidebar"] .rail-item[data-active="true"]::before {
   content: "";
   position: absolute;
-  left: 6px;
+  left: -8px;
   top: 50%;
   transform: translateY(-50%);
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
+  width: 3px;
+  height: 20px;
+  border-radius: 0 3px 3px 0;
   background: var(--lw-accent) !important;
+}
+
+/* Collapsed rail: centre the icon in the row instead of in a fixed 48px box
+   that is wider than the row. */
+[data-lw="sidebar"]:not(.expanded) .rail-icon {
+  width: 100% !important;
 }
 
 [data-lw="sidebar"] .rail-label {
@@ -1250,6 +1258,37 @@ body {
 [data-lw="stats-page"] button[aria-pressed="true"] {
   background: var(--lw-accent) !important;
   border-color: var(--lw-accent) !important;
+  color: var(--lw-on-accent) !important;
+}
+
+/* Period switcher (Today / 7 days / ... / All time). The app draws one
+   capsule around a row of buttons that each carry their own border, so the
+   frame doubles and the labels sit tight against it. Draw one frame only and
+   give every segment room to breathe. */
+[data-lw="stats-page"] [role="radiogroup"][aria-label="Period"] {
+  gap: 4px !important;
+  padding: 5px !important;
+  border: 1px solid var(--ng-hair-2) !important;
+  border-radius: var(--ng-r-pill) !important;
+  background: var(--ng-plate-solid) !important;
+}
+
+[data-lw="stats-page"] [role="radiogroup"][aria-label="Period"] button:not(.heat-cell):not([data-lw="stats-heat-cell"]) {
+  border: 0 !important;
+  border-radius: var(--ng-r-pill) !important;
+  padding: 9px 18px !important;
+  min-height: 32px !important;
+  background: transparent !important;
+  color: var(--ng-ink-2) !important;
+}
+
+[data-lw="stats-page"] [role="radiogroup"][aria-label="Period"] button:not(.heat-cell):not([data-lw="stats-heat-cell"]):hover {
+  background: var(--ng-hover-bg) !important;
+  color: var(--ng-ink) !important;
+}
+
+[data-lw="stats-page"] [role="radiogroup"][aria-label="Period"] button:not(.heat-cell):not([data-lw="stats-heat-cell"])[aria-checked="true"] {
+  background: var(--lw-accent) !important;
   color: var(--lw-on-accent) !important;
 }
 
@@ -2169,6 +2208,23 @@ body {
   background: var(--lw-accent);
 }
 
+/* Icon-only pills: the red dot would crowd the glyph, so the ring and the
+   fill carry the on state instead. */
+.ng-pill-btn.ng-pill-icon {
+  justify-content: center;
+  min-width: 32px;
+  padding: 0 9px;
+}
+
+.ng-pill-btn.ng-pill-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ng-pill-btn.ng-pill-icon.is-on::before {
+  display: none;
+}
+
 /* ============================================================================
    11. GLYPH OS DECK (/app/glyph-os)
    ========================================================================== */
@@ -2450,6 +2506,334 @@ body {
     gap: 10px;
   }
   .ng-bar-right {
+    display: none;
+  }
+}
+
+/* ============================================================================
+   12. GLYPH MINI — CUSTOM MINI PLAYER WINDOW
+   ----------------------------------------------------------------------------
+   theme.js mounts `#ng-mini` inside the separate mini player window and hides
+   the native card. The window keeps its own black plate, dot grid, hairline
+   ring and red signal accents.
+   ========================================================================== */
+
+body.ngm-on [data-lw="mini-player"] {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+
+body.ngm-on [data-lw="mini-player"] > * {
+  visibility: hidden !important;
+}
+
+.ngm {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  border: 1px solid var(--ng-hair-2);
+  background:
+    radial-gradient(circle at 1px 1px, var(--ng-dot-grid) 1px, transparent 1.15px) 0 0 / 12px 12px,
+    var(--ng-bg-main);
+  color: var(--ng-ink);
+  font-family: var(--ng-mono);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ngm-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ngm-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--ng-dot);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ng-ink);
+  white-space: nowrap;
+}
+
+.ngm-brand-sub {
+  font-family: var(--ng-mono);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--ng-ink-3);
+}
+
+.ngm-dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ng-hair-3);
+  transition: background-color 160ms var(--ng-ease), box-shadow 160ms var(--ng-ease);
+}
+
+.ngm.is-live .ngm-dot {
+  background: var(--lw-accent);
+  box-shadow: 0 0 0 3px var(--lw-accent-subtle);
+}
+
+.ngm-win {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ngm-win-btn {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--ng-hair-2);
+  background: transparent;
+  color: var(--ng-ink-2);
+  cursor: pointer;
+  transition: color 120ms var(--ng-ease), border-color 120ms var(--ng-ease), background-color 120ms var(--ng-ease);
+}
+
+.ngm-win-btn svg {
+  width: 12px;
+  height: 12px;
+}
+
+.ngm-win-btn:hover {
+  color: var(--ng-ink);
+  border-color: var(--ng-hair-3);
+}
+
+.ngm-win-close:hover {
+  color: var(--lw-on-accent);
+  background: var(--lw-accent);
+  border-color: var(--lw-accent);
+}
+
+.ngm-body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  min-height: 0;
+}
+
+.ngm-art {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid var(--ng-hair-2);
+  background: var(--ng-plate-solid);
+  cursor: pointer;
+}
+
+.ngm-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ngm-art-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--ng-mono);
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  color: var(--ng-ink-3);
+  background-image: radial-gradient(circle at 1px 1px, var(--ng-dot-soft) 1px, transparent 1.15px);
+  background-size: 8px 8px;
+}
+
+.ngm-art[data-empty="false"] .ngm-art-empty {
+  display: none;
+}
+
+.ngm-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.ngm-title {
+  font-family: var(--ng-sans);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--ng-ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ngm-artist {
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ng-ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ngm-seekrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ngm-time {
+  flex: none;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  color: var(--ng-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.ngm-seek {
+  position: relative;
+  flex: 1 1 auto;
+  height: 12px;
+  display: flex;
+  align-items: center;
+  border-radius: 2px;
+  cursor: pointer;
+  background: repeating-linear-gradient(90deg, var(--ng-hair-2) 0 4px, transparent 4px 7px) center / 100% 8px no-repeat;
+}
+
+.ngm-seek:focus-visible {
+  outline: 1px solid var(--lw-focus-ring);
+  outline-offset: 3px;
+}
+
+.ngm-seek-fill {
+  height: 8px;
+  width: 0;
+  border-radius: 2px;
+  background: repeating-linear-gradient(90deg, var(--lw-accent) 0 4px, transparent 4px 7px);
+  transition: width 140ms linear;
+}
+
+.ngm-transport {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 4px;
+}
+
+.ngm-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--ng-hair-2);
+  background: var(--ng-pill-bg);
+  color: var(--ng-ink);
+  cursor: pointer;
+  transition: background-color 120ms var(--ng-ease), border-color 120ms var(--ng-ease), color 120ms var(--ng-ease);
+}
+
+.ngm-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+.ngm-btn:hover:not(:disabled) {
+  border-color: var(--ng-hair-3);
+  background: var(--ng-hover-bg);
+}
+
+.ngm-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.ngm-play {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--lw-accent);
+  background: transparent;
+  color: var(--lw-accent);
+}
+
+.ngm-play svg {
+  width: 15px;
+  height: 15px;
+}
+
+.ngm-play:hover:not(:disabled) {
+  background: var(--lw-accent-subtle);
+  border-color: var(--lw-accent);
+}
+
+.ngm-play.is-on {
+  background: var(--lw-accent);
+  color: var(--lw-on-accent);
+}
+
+.ngm-like[aria-pressed="true"] {
+  color: var(--lw-accent);
+  border-color: var(--lw-accent);
+}
+
+/* Small windows: pull the block in so nothing clips. */
+@media (max-height: 132px) {
+  .ngm {
+    gap: 6px;
+    padding: 8px 10px 9px;
+  }
+  .ngm-art {
+    width: 60px;
+    height: 60px;
+  }
+  .ngm-title {
+    font-size: 13px;
+    -webkit-line-clamp: 1;
+  }
+  .ngm-play {
+    width: 30px;
+    height: 30px;
+  }
+  .ngm-btn {
+    width: 26px;
+    height: 26px;
+  }
+  .ngm-transport {
+    margin-top: 2px;
+  }
+}
+
+@media (max-width: 300px) {
+  .ngm-brand-sub {
     display: none;
   }
 }

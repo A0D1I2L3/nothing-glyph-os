@@ -180,8 +180,19 @@ var NG_ICONS = {
   download: ngStroke('<path d="M12 4.5v10.5M8 11l4 4 4-4M5 19h14"/>'),
   trash: ngStroke('<path d="M5 7h14M9.5 7V5h5v2M7.5 7l.8 12h7.4l.8-12"/>'),
   folder: ngStroke('<path d="M4 7.5A1.5 1.5 0 015.5 6h4l2 2h7A1.5 1.5 0 0120 9.5v8a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 17.5z"/>'),
-  sun: ngStroke('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>'),
-  moon: ngStroke('<path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/>'),
+  /* Lucide icons (ISC licence, lucide.dev) for the bar and deck switches. */
+  audioLines: ngStroke('<path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/>'),
+  captions: ngStroke('<rect width="18" height="14" x="3" y="5" rx="2" ry="2"/><path d="M7 15h4m4 0h2M7 11h2m4 0h4"/>'),
+  listMusic: ngStroke('<path d="M16 5H3"/><path d="M11 12H3"/><path d="M11 19H3"/><path d="M21 16V5"/><circle cx="18" cy="16" r="3"/>'),
+  sliders: ngStroke('<path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/>'),
+  speaker: ngStroke('<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M12 6h.01"/><circle cx="12" cy="14" r="4"/><path d="M12 14h.01"/>'),
+  pip: ngStroke('<path d="M21 9V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2h4"/><rect width="10" height="7" x="12" y="13" rx="2"/>'),
+  ring: ngStroke('<circle cx="12" cy="12" r="1"/><circle cx="12" cy="12" r="10"/>'),
+  matrix: ngStroke('<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/>'),
+  scope: ngStroke('<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>'),
+  fpsGauge: ngStroke('<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>'),
+  sun: ngStroke('<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'),
+  moon: ngStroke('<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>'),
   sparkles: ngSolid('<circle cx="12" cy="5.5" r="1.5"/><circle cx="12" cy="18.5" r="1.5"/><circle cx="5.5" cy="12" r="1.5"/><circle cx="18.5" cy="12" r="1.5"/><circle cx="12" cy="12" r="2.4"/>')
 };
 
@@ -603,41 +614,50 @@ var ngMountBar = function (container) {
     return b;
   };
 
-  var pDeck = mkPill("GLYPH", "Glyph OS Deck", function () {
+  var mkPillIcon = function (icon, title, fn) {
+    var b = mkPill("", title, fn);
+    b.classList.add("ng-pill-icon");
+    b.innerHTML = icon;
+    b.setAttribute("aria-label", title);
+    return b;
+  };
+
+  var pDeck = mkPillIcon(NG_ICONS.audioLines, "Glyph OS Deck", function () {
     try {
       if (LastWave.nav.getPath() === NG_ROUTE) LastWave.nav.back();
       else LastWave.nav.navigate(NG_ROUTE);
     } catch (_) {}
     refresh();
   });
-  var pLyr = mkPill("LYR", "Now Playing & Lyrics", function () {
+  var pLyr = mkPillIcon(NG_ICONS.captions, "Now Playing & Lyrics", function () {
     try {
       if (LastWave.nav.getPath() === NG_LYRICS_ROUTE) LastWave.nav.back();
       else LastWave.nav.navigate(NG_LYRICS_ROUTE);
     } catch (_) {}
     refresh();
   });
-  var pQue = mkPill("QUE", "Queue", function () {
+  var pQue = mkPillIcon(NG_ICONS.listMusic, "Queue", function () {
     try { LastWave.window.toggleRightPanel("queue"); } catch (_) {}
     refresh();
   });
-  var pEq = mkPill("EQ", "Equalizer", function () {
+  var pEq = mkPillIcon(NG_ICONS.sliders, "Equalizer", function () {
     try { LastWave.window.toggleRightPanel("eq"); } catch (_) {}
     refresh();
-  }, true);
-  var pOut = mkPill("OUT", "Output", function () {
+  });
+  var pOut = mkPillIcon(NG_ICONS.speaker, "Output", function () {
     try { LastWave.window.toggleRightPanel("output"); } catch (_) {}
     refresh();
-  }, true);
-  var pMini = mkPill("MINI", "Mini Player", function () {
+  });
+  var pMini = mkPillIcon(NG_ICONS.pip, "Mini Player", function () {
     try { LastWave.window.toggleMiniPlayer && LastWave.window.toggleMiniPlayer(); } catch (_) {}
-  }, true);
-  var pMode = ngEl("button", "ng-pill-btn");
+  });
+  var pMode = ngEl("button", "ng-pill-btn ng-pill-icon");
   pMode.type = "button";
   pMode.title = "Switch Dark / Light appearance";
   var syncModePill = function () {
     var isLight = ngState.appearance === "light";
-    pMode.innerHTML = (isLight ? NG_ICONS.moon : NG_ICONS.sun) + "<span>" + (isLight ? "DARK" : "LIGHT") + "</span>";
+    pMode.innerHTML = isLight ? NG_ICONS.moon : NG_ICONS.sun;
+    pMode.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");
   };
   syncModePill();
   pMode.addEventListener("click", ngToggleAppearance);
@@ -818,22 +838,30 @@ var ngMountDeck = function (container) {
   );
 
   var controls = ngEl("div", "ng-deck-controls");
-  var modeNames = ["01 GLYPH RING", "02 DOT MATRIX", "03 OSCILLOSCOPE"];
-  var modeBtns = modeNames.map(function (label, idx) {
-    var b = ngEl("button", "ng-pill-btn", label);
+  var modeDefs = [
+    { icon: NG_ICONS.ring, title: "Glyph ring" },
+    { icon: NG_ICONS.matrix, title: "Dot matrix" },
+    { icon: NG_ICONS.scope, title: "Oscilloscope" }
+  ];
+  var modeBtns = modeDefs.map(function (def, idx) {
+    var b = ngEl("button", "ng-pill-btn ng-pill-icon");
     b.type = "button";
+    b.innerHTML = def.icon;
+    b.title = def.title;
+    b.setAttribute("aria-label", def.title);
     b.addEventListener("click", function () {
       ngSetState({ visMode: idx });
     });
     controls.append(b);
     return b;
   });
-  var fpsBtn = ngEl("button", "ng-pill-btn", "60 FPS");
+  var fpsBtn = ngEl("button", "ng-pill-btn ng-pill-icon");
   fpsBtn.type = "button";
+  fpsBtn.innerHTML = NG_ICONS.fpsGauge;
   fpsBtn.addEventListener("click", function () {
     ngSetState({ visFps: ngState.visFps === 60 ? 30 : 60 });
   });
-  var deckModeBtn = ngEl("button", "ng-pill-btn", "MODE: DARK");
+  var deckModeBtn = ngEl("button", "ng-pill-btn ng-pill-icon");
   deckModeBtn.type = "button";
   deckModeBtn.addEventListener("click", ngToggleAppearance);
   controls.append(fpsBtn, deckModeBtn);
@@ -888,17 +916,29 @@ var ngMountDeck = function (container) {
   var nowTimer = ngEl("div", "ng-time-btn", "0:00 / 0:00");
   var nowBtns = ngEl("div", "ng-os-pills");
   nowBtns.style.marginTop = "8px";
-  var dPrev = ngEl("button", "ng-pill-btn", "PREV");
+  var dPrev = ngEl("button", "ng-pill-btn ng-pill-icon");
   dPrev.type = "button";
+  dPrev.innerHTML = NG_ICONS.prev;
+  dPrev.title = "Previous";
+  dPrev.setAttribute("aria-label", "Previous");
   dPrev.addEventListener("click", function () { try { LastWave.player.previous(); } catch (_) {} });
-  var dPlay = ngEl("button", "ng-pill-btn is-on", "PLAY");
+  var dPlay = ngEl("button", "ng-pill-btn ng-pill-icon is-on");
   dPlay.type = "button";
+  dPlay.innerHTML = NG_ICONS.play;
+  dPlay.title = "Play";
+  dPlay.setAttribute("aria-label", "Play");
   dPlay.addEventListener("click", function () { try { LastWave.player.togglePlay(); } catch (_) {} });
-  var dNext = ngEl("button", "ng-pill-btn", "NEXT");
+  var dNext = ngEl("button", "ng-pill-btn ng-pill-icon");
   dNext.type = "button";
+  dNext.innerHTML = NG_ICONS.next;
+  dNext.title = "Next";
+  dNext.setAttribute("aria-label", "Next");
   dNext.addEventListener("click", function () { try { LastWave.player.next(); } catch (_) {} });
-  var dOpen = ngEl("button", "ng-pill-btn", "NOW PLAYING");
+  var dOpen = ngEl("button", "ng-pill-btn ng-pill-icon");
   dOpen.type = "button";
+  dOpen.innerHTML = NG_ICONS.captions;
+  dOpen.title = "Now Playing & Lyrics";
+  dOpen.setAttribute("aria-label", "Now Playing & Lyrics");
   dOpen.addEventListener("click", function () { try { LastWave.nav.navigate(NG_LYRICS_ROUTE); } catch (_) {} });
   nowBtns.append(dPrev, dPlay, dNext, dOpen);
   nowInfo.append(nowTitle, nowArtist, nowTimer, nowBtns);
@@ -1168,9 +1208,13 @@ var ngMountDeck = function (container) {
     modeBtns.forEach(function (b, idx) {
       b.classList.toggle("is-on", ngState.visMode === idx);
     });
-    fpsBtn.textContent = ngState.visFps + " FPS";
-    deckModeBtn.textContent = ngState.appearance === "light" ? "MODE: LIGHT" : "MODE: DARK";
-    deckModeBtn.classList.toggle("is-on", ngState.appearance === "light");
+    fpsBtn.title = "Frame rate: " + ngState.visFps + " FPS";
+    fpsBtn.setAttribute("aria-label", "Frame rate: " + ngState.visFps + " FPS");
+    var deckLight = ngState.appearance === "light";
+    deckModeBtn.innerHTML = deckLight ? NG_ICONS.sun : NG_ICONS.moon;
+    deckModeBtn.title = deckLight ? "Light mode" : "Dark mode";
+    deckModeBtn.setAttribute("aria-label", deckLight ? "Light mode" : "Dark mode");
+    deckModeBtn.classList.toggle("is-on", deckLight);
 
     try {
       var p = LastWave.player;
@@ -1184,7 +1228,9 @@ var ngMountDeck = function (container) {
       nowArtist.textContent = t ? [t.artist, t.album].filter(Boolean).join(" — ") : "Queue a track to engage Glyph matrix";
       nowTimer.textContent = ngFmt(pos) + " / " + ngFmt(dur);
       nowSpec.textContent = ngTrackSpec(t) || (playing ? "LIVE" : "IDLE");
-      dPlay.textContent = playing ? "PAUSE" : "PLAY";
+      dPlay.innerHTML = playing ? NG_ICONS.pause : NG_ICONS.play;
+      dPlay.title = playing ? "Pause" : "Play";
+      dPlay.setAttribute("aria-label", playing ? "Pause" : "Play");
 
       if (t && t.artworkUrl) {
         if (nowArtImg.src !== t.artworkUrl) nowArtImg.src = t.artworkUrl;
@@ -1271,6 +1317,282 @@ var ngMountDeck = function (container) {
     container.innerHTML = "";
   };
 };
+
+/* ---------------------------------------------------------------------------
+   5b. GLYPH MINI - CUSTOM MINI PLAYER WINDOW
+   --------------------------------------------------------------------------
+   The mini player is a separate window. When its root is present the theme
+   mounts this panel and hides the native card. The window buttons click the
+   native glyphs when they exist, so minimise, expand and close keep the app's
+   own handlers. All track text comes from LastWave.player and is written with
+   textContent only.
+   ------------------------------------------------------------------------ */
+
+var NGM_ID = "ng-mini";
+var ngmEl = null;
+var ngmP = null;
+var ngmArtUrl = "";
+var ngmPlaying = null;
+var ngmScrubbing = false;
+var ngmLoop = 0;
+var ngmOffs = [];
+
+var NGM_MIN_ICON =
+  '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" ' +
+  'stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 11h10"/></svg>';
+var NGM_EXPAND_ICON =
+  '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" ' +
+  'stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 7V3h4"/>' +
+  '<path d="M13 9v4H9"/><path d="M3 3l5 5"/><path d="M13 13L8 8"/></svg>';
+var NGM_CLOSE_ICON =
+  '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" ' +
+  'stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
+
+/* Click a native window glyph. It stays in the DOM but hidden, so the app's own
+   minimise, expand and close handlers still run. */
+var ngmNativeGlyph = function (labels) {
+  var root = document.querySelector('[data-lw="mini-player"]');
+  if (!root) return false;
+  for (var i = 0; i < labels.length; i++) {
+    var b = root.querySelector('button[aria-label="' + labels[i] + '"]');
+    if (b) {
+      try {
+        b.click();
+        return true;
+      } catch (e) {}
+    }
+  }
+  return false;
+};
+
+var ngmToggleWindow = function () {
+  try {
+    if (LastWave.window && typeof LastWave.window.toggleMiniPlayer === "function") {
+      LastWave.window.toggleMiniPlayer();
+    }
+  } catch (e) {}
+};
+
+var ngmUnmount = function () {
+  if (ngmEl) {
+    try { ngmEl.remove(); } catch (e) {}
+  }
+  ngmEl = null;
+  ngmP = null;
+  ngmArtUrl = "";
+  ngmPlaying = null;
+  try { document.body.classList.remove("ngm-on"); } catch (e) {}
+};
+
+var ngmSeekTo = function (clientX) {
+  if (!ngmP) return;
+  var r = ngmP.seek.getBoundingClientRect();
+  if (!r.width) return;
+  var ratio = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+  ngmP.fill.style.width = (ratio * 100).toFixed(2) + "%";
+  var dur = 0;
+  try { dur = LastWave.player.getDuration() || 0; } catch (e) {}
+  if (dur > 0) {
+    try { LastWave.player.seek(ratio * dur); } catch (e) {}
+  }
+};
+
+var ngmSync = function () {
+  if (!ngmEl || !ngmEl.isConnected || !ngmP) return;
+  var p = LastWave.player;
+  var t = null;
+  var pos = 0;
+  var dur = 0;
+  var playing = false;
+  try {
+    t = p.getCurrentTrack();
+    pos = p.getPosition() || 0;
+    dur = p.getDuration() || 0;
+    playing = Boolean(p.isPlaying());
+  } catch (e) {}
+
+  ngmP.title.textContent = t && t.title ? String(t.title) : "NO SIGNAL";
+  var artist = t ? [t.artist, t.album].filter(Boolean).join(" / ") : "";
+  ngmP.artist.textContent = artist ? artist.toUpperCase() : "STANDBY // QUEUE A TRACK";
+
+  var url = (t && typeof t.artworkUrl === "string" && t.artworkUrl) || "";
+  if (url !== ngmArtUrl) {
+    ngmArtUrl = url;
+    if (url) {
+      ngmP.img.src = url;
+      ngmP.art.dataset.empty = "false";
+    } else {
+      ngmP.img.removeAttribute("src");
+      ngmP.art.dataset.empty = "true";
+    }
+  }
+
+  if (ngmPlaying !== playing) {
+    ngmPlaying = playing;
+    ngmP.play.innerHTML = playing ? NG_ICONS.pause : NG_ICONS.play;
+    ngmP.play.setAttribute("aria-label", playing ? "Pause" : "Play");
+    ngmP.play.classList.toggle("is-on", playing);
+    ngmEl.classList.toggle("is-live", playing);
+  }
+
+  var liked = false;
+  try { liked = Boolean(t && LastWave.library && LastWave.library.isLiked(t.id)); } catch (e) {}
+  ngmP.like.setAttribute("aria-pressed", liked ? "true" : "false");
+  ngmP.like.disabled = !t;
+
+  var ratio = dur > 0 ? Math.min(1, Math.max(0, pos / dur)) : 0;
+  if (!ngmScrubbing) ngmP.fill.style.width = (ratio * 100).toFixed(2) + "%";
+  ngmP.cur.textContent = ngFmt(pos);
+  ngmP.dur.textContent = ngFmt(dur);
+  ngmP.seek.setAttribute("aria-valuenow", String(Math.round(ratio * 100)));
+  ngmP.seek.setAttribute("aria-valuetext", ngFmt(pos) + " of " + ngFmt(dur));
+};
+
+var ngmMount = function () {
+  if (ngDisposed) return;
+  var host = document.querySelector('[data-lw="mini-player"]');
+  if (!host) {
+    if (ngmEl) ngmUnmount();
+    return;
+  }
+  if (ngmEl && ngmEl.isConnected) return;
+  if (!document.body) return;
+  if (ngmEl) ngmUnmount();
+
+  var el = ngEl("aside", "ngm");
+  el.id = NGM_ID;
+  el.setAttribute("role", "region");
+  el.setAttribute("aria-label", "Nothing OS mini player");
+  el.innerHTML =
+    '<div class="ngm-top" data-tauri-drag-region>' +
+    '<span class="ngm-brand"><i class="ngm-dot" aria-hidden="true"></i>GLYPH<span class="ngm-brand-sub">// MINI</span></span>' +
+    '<div class="ngm-win">' +
+    '<button type="button" class="ngm-win-btn" data-ngm="min" aria-label="Minimize">' + NGM_MIN_ICON + "</button>" +
+    '<button type="button" class="ngm-win-btn" data-ngm="expand" aria-label="Expand to window">' + NGM_EXPAND_ICON + "</button>" +
+    '<button type="button" class="ngm-win-btn ngm-win-close" data-ngm="close" aria-label="Close mini player">' + NGM_CLOSE_ICON + "</button>" +
+    "</div></div>" +
+    '<div class="ngm-body">' +
+    '<button type="button" class="ngm-art" data-ngm="expand" aria-label="Expand to window" data-empty="true">' +
+    '<img alt="" decoding="async"><span class="ngm-art-empty">NO ART</span></button>' +
+    '<div class="ngm-meta" data-tauri-drag-region>' +
+    '<div class="ngm-title">NO SIGNAL</div>' +
+    '<div class="ngm-artist">STANDBY // QUEUE A TRACK</div>' +
+    '<div class="ngm-seekrow">' +
+    '<span class="ngm-time ngm-cur">0:00</span>' +
+    '<div class="ngm-seek" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="ngm-seek-fill"></div></div>' +
+    '<span class="ngm-time ngm-dur">0:00</span>' +
+    "</div>" +
+    '<div class="ngm-transport">' +
+    '<button type="button" class="ngm-btn" data-ngm="prev" aria-label="Previous track">' + NG_ICONS.prev + "</button>" +
+    '<button type="button" class="ngm-btn ngm-play" data-ngm="play" aria-label="Play">' + NG_ICONS.play + "</button>" +
+    '<button type="button" class="ngm-btn" data-ngm="next" aria-label="Next track">' + NG_ICONS.next + "</button>" +
+    '<button type="button" class="ngm-btn ngm-like" data-ngm="like" aria-label="Like track" aria-pressed="false">' + NG_ICONS.heart + "</button>" +
+    "</div></div></div>";
+
+  document.body.appendChild(el);
+  document.body.classList.add("ngm-on");
+  ngmEl = el;
+  ngmP = {
+    title: el.querySelector(".ngm-title"),
+    artist: el.querySelector(".ngm-artist"),
+    art: el.querySelector(".ngm-art"),
+    img: el.querySelector(".ngm-art img"),
+    seek: el.querySelector(".ngm-seek"),
+    fill: el.querySelector(".ngm-seek-fill"),
+    cur: el.querySelector(".ngm-cur"),
+    dur: el.querySelector(".ngm-dur"),
+    play: el.querySelector('[data-ngm="play"]'),
+    like: el.querySelector('[data-ngm="like"]')
+  };
+
+  var on = function (key, fn, all) {
+    var nodes = all ? el.querySelectorAll('[data-ngm="' + key + '"]') : [el.querySelector('[data-ngm="' + key + '"]')];
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i]) nodes[i].addEventListener("click", fn);
+    }
+  };
+
+  on("prev", function () { try { LastWave.player.previous(); } catch (e) {} });
+  on("next", function () { try { LastWave.player.next(); } catch (e) {} });
+  on("play", function () {
+    try { LastWave.player.togglePlay(); } catch (e) {}
+    ngmSync();
+  });
+  on("like", function () {
+    try { LastWave.library.toggleLike(); } catch (e) {}
+    ngmSync();
+  });
+
+  var expand = function () {
+    if (ngmNativeGlyph(["Expand to window", "Expand"])) return;
+    ngmToggleWindow();
+  };
+  on("expand", expand, true);
+  on("min", function () {
+    if (ngmNativeGlyph(["Minimize"])) return;
+    try { window.__TAURI_INTERNALS__.invoke("plugin:window:minimize", { label: "main" }); } catch (e) {}
+  });
+  on("close", function () {
+    if (ngmNativeGlyph(["Close mini player", "Close"])) return;
+    try { window.__TAURI_INTERNALS__.invoke("plugin:window:close", { label: "main" }); } catch (e) {}
+    ngmToggleWindow();
+  });
+
+  var seek = ngmP.seek;
+  seek.addEventListener("pointerdown", function (e) {
+    ngmScrubbing = true;
+    try { seek.setPointerCapture(e.pointerId); } catch (err) {}
+    ngmSeekTo(e.clientX);
+  });
+  seek.addEventListener("pointermove", function (e) {
+    if (ngmScrubbing) ngmSeekTo(e.clientX);
+  });
+  var endSeek = function () { ngmScrubbing = false; };
+  seek.addEventListener("pointerup", endSeek);
+  seek.addEventListener("pointercancel", endSeek);
+  seek.addEventListener("keydown", function (e) {
+    var step = 5;
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault();
+    var pos = 0;
+    var dur = 0;
+    try {
+      pos = LastWave.player.getPosition() || 0;
+      dur = LastWave.player.getDuration() || 0;
+      LastWave.player.seek(Math.min(dur, Math.max(0, pos + (e.key === "ArrowRight" ? step : -step))));
+    } catch (err) {}
+    ngmSync();
+  });
+
+  ngmArtUrl = "";
+  ngmPlaying = null;
+  ngmSync();
+};
+
+ngmMount();
+ngmLoop = setInterval(function () {
+  ngmMount();
+  ngmSync();
+}, 600);
+
+["trackChange", "playState", "progress"].forEach(function (ev) {
+  try {
+    var off = LastWave.events.on(ev, ngmSync);
+    if (typeof off === "function") ngmOffs.push(off);
+  } catch (e) {}
+});
+
+ngCleanups.push(function () {
+  if (ngmLoop) {
+    clearInterval(ngmLoop);
+    ngmLoop = 0;
+  }
+  while (ngmOffs.length) {
+    var off = ngmOffs.pop();
+    try { if (typeof off === "function") off(); } catch (e) {}
+  }
+  ngmUnmount();
+});
 
 /* ---------------------------------------------------------------------------
    6. Register Everything with LastWave (pluginId passed on every call)
