@@ -1234,13 +1234,13 @@ body {
   ) !important;
 }
 
-[data-lw="stats-page"] button {
+[data-lw="stats-page"] button:not(.heat-cell):not([data-lw="stats-heat-cell"]) {
   background: var(--ng-pill-bg) !important;
   color: var(--ng-ink) !important;
   border: 1px solid var(--ng-hair-2) !important;
 }
 
-[data-lw="stats-page"] button:hover {
+[data-lw="stats-page"] button:not(.heat-cell):not([data-lw="stats-heat-cell"]):hover {
   background: var(--ng-hover-bg) !important;
   border-color: var(--ng-hair-3) !important;
 }
@@ -1263,6 +1263,25 @@ body {
 [data-lw="stats-page"] [data-lw="stats-cal-cell"][data-level="2"] { background: var(--ng-cal-2) !important; }
 [data-lw="stats-page"] [data-lw="stats-cal-cell"][data-level="3"] { background: var(--ng-cal-3) !important; }
 [data-lw="stats-page"] [data-lw="stats-cal-cell"][data-level="4"] { background: var(--lw-accent) !important; }
+
+/* The Listening clock cells are buttons. The generic pill style above must not
+   touch them: the app sets an inline `--heat` value (0–1) per cell, and the
+   fill darkens to red with that value. */
+[data-lw="stats-page"] [data-lw="stats-heat-cell"] {
+  border: 0 !important;
+  padding: 0 !important;
+  background: color-mix(
+    in srgb,
+    var(--lw-accent) calc(var(--heat, 0) * 88%),
+    var(--ng-cal-0)
+  ) !important;
+}
+
+[data-lw="stats-page"] [data-lw="stats-heat-cell"]:not(:disabled):hover,
+[data-lw="stats-page"] [data-lw="stats-heat-cell"].selected {
+  outline: 1.5px solid var(--ng-ink) !important;
+  outline-offset: -1px !important;
+}
 
 /* ============================================================================
    9. SETTINGS, STORE, PANELS, OVERLAYS & APPEARANCE SELECTOR
