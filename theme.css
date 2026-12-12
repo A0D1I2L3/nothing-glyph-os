@@ -1129,15 +1129,16 @@ body {
   color: var(--ng-ink-2) !important;
 }
 
+/* Lyrics sit directly on the cover artwork: no plate, no dot grid, no blur. */
 [data-lw="lyrics-view"] {
-  background: var(--ng-plate) !important;
-  background-image: radial-gradient(circle at 1px 1px, var(--ng-dot-grid) 1px, transparent 1.15px) !important;
-  background-size: 14px 14px !important;
-  border: 1px solid var(--ng-hair-2) !important;
-  border-radius: var(--ng-r-module) !important;
-  padding: 28px 34px !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 28px 8px 28px 0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
 }
 
 [data-lw="lyrics-line"] {
@@ -1288,6 +1289,34 @@ body {
 [data-lw="settings-page"] button:not(.ng-mode-btn):hover {
   background: var(--ng-hover-bg) !important;
   border-color: var(--ng-hair-3) !important;
+}
+
+/* The settings title lives in the narrow rail column, so the 56px display
+   size clipped it to "SETTIN". Keep it inside the column at a readable size. */
+[data-lw="settings-page"] h1 {
+  font-size: clamp(15px, 1.15vw, 19px) !important;
+  letter-spacing: 0.12em !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+
+[data-lw="settings-page"] h2 {
+  font-size: 12.5px !important;
+  letter-spacing: 0.08em !important;
+}
+
+[data-lw="settings-page"] p,
+[data-lw="settings-page"] small,
+[data-lw="settings-page"] .description,
+[data-lw="settings-page"] .setting-desc {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+  line-height: 1.5 !important;
 }
 
 /* Scoped Nothing OS Appearance Module mounted in Settings */
