@@ -2,7 +2,7 @@
   "id": "nothing-glyph-os",
   "name": "Nothing OS // Glyph",
   "type": "theme",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "apiVersion": 1,
   "minAppVersion": "3.0.0",
   "author": {
@@ -22,9 +22,9 @@
     "icon-pack"
   ],
   "previews": [
-    "previews/home.jpg",
-    "previews/now-playing.jpg",
-    "previews/stats.jpg"
+    "previews/home.png",
+    "previews/now-playing.png",
+    "previews/stats.png"
   ],
   "swatch": [
     "#050505",

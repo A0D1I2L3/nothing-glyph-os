@@ -6,15 +6,15 @@ A Nothing OS theme for LastWave Desktop (`apiVersion: 1`, `minAppVersion: 3.0.0`
 
 ### Home
 
-![Nothing OS // Glyph home screen](previews/home.jpg)
+![Nothing OS // Glyph home screen](previews/home.png)
 
 ### Now Playing
 
-![Now Playing with synced lyrics over the cover artwork](previews/now-playing.jpg)
+![Now Playing with synced lyrics over the cover artwork](previews/now-playing.png)
 
 ### Statistics
 
-![Statistics page with dot-matrix readouts and segmented activity bars](previews/stats.jpg)
+![Statistics page with dot-matrix readouts and segmented activity bars](previews/stats.png)
 
 ## What it changes
 
